@@ -1,0 +1,501 @@
+{
+  "product": "EverFall",
+  "packageType": "minimal-runtime",
+  "commit": "caf1306c34e172c3c7a503b24398b6112e3a20f8",
+  "builtAt": "2026-07-22T23:14:54.098Z",
+  "requirements": [
+    "Node.js 20 or newer"
+  ],
+  "bundledRuntimeDependencies": [
+    {
+      "name": "ws",
+      "version": "8.21.1",
+      "license": "MIT"
+    }
+  ],
+  "includedDocuments": [
+    "README.md",
+    "LICENSES.md"
+  ],
+  "launchers": [
+    "START_EVERFALL.cmd",
+    "START_WITH_ADMIN.cmd",
+    "start-everfall.sh"
+  ],
+  "excludedCategories": [
+    "source code",
+    "tests",
+    "build tools",
+    "source maps",
+    "planning documents",
+    "logs and save data",
+    "cluster and QUIC components"
+  ],
+  "files": [
+    {
+      "path": "dist/bin/playable-server.js",
+      "size": 1128,
+      "sha256": "f4a0be203027fd864292c06593198974094c5c9c5715c00f32a6cae9ecc408ca"
+    },
+    {
+      "path": "dist/playable/account-store.js",
+      "size": 13558,
+      "sha256": "502b32ba7592844ad00df05d632915459ab4bb7cd55af79b2bcc4d0d60f76fdc"
+    },
+    {
+      "path": "dist/playable/admin-store.js",
+      "size": 7727,
+      "sha256": "b02d2c7c71d97beabec6d83b76ddbf033e874540245a005d68228f26a41bf580"
+    },
+    {
+      "path": "dist/playable/items.js",
+      "size": 7483,
+      "sha256": "c7207a17f407e1637691a3dc71b517818178ec3274ac44aeab6ca21d07aa1451"
+    },
+    {
+      "path": "dist/playable/round-state.js",
+      "size": 6171,
+      "sha256": "bce993c43c39034d0051a49744dd80c1637ea115e3cb0c580a44859d2eba833c"
+    },
+    {
+      "path": "dist/playable/server.js",
+      "size": 50015,
+      "sha256": "a3df2d7d00ea53676a6267a50ec5d670b0db2b538f54f040de90f72d0aed637d"
+    },
+    {
+      "path": "dist/playable/simulation.js",
+      "size": 62532,
+      "sha256": "81c5f6c2f0188fb7979461340140f4b1994a09273d8270a76921620f35269bcc"
+    },
+    {
+      "path": "dist/playable/ward-state.js",
+      "size": 2100,
+      "sha256": "85a694597b16cc4b6854b8b6b27bf3039ad2817b577fd590fd920fd088010ac6"
+    },
+    {
+      "path": "dist/playable/world.js",
+      "size": 13586,
+      "sha256": "e12ebb851bee29cc6a09d32376ab3cb6e89772f94f0726334edc4cd548dc3e5f"
+    },
+    {
+      "path": "LICENSES.md",
+      "size": 15066,
+      "sha256": "b2128d3fcccfb0a8d6e43491c8a73d0b6a51529f42c7863724673903e4b83aa1"
+    },
+    {
+      "path": "node_modules/ws/browser.js",
+      "size": 176,
+      "sha256": "010da44addea1d88b2b732540c3f1fd0cbcb28926b96623d4c64222e0ead2d0e"
+    },
+    {
+      "path": "node_modules/ws/index.js",
+      "size": 796,
+      "sha256": "924564d5be26d59b9682c4263f68320e48dde7240bd2d1ad17ec305537429dd2"
+    },
+    {
+      "path": "node_modules/ws/lib/buffer-util.js",
+      "size": 3056,
+      "sha256": "8b0a45739132f82e25ea13163780abf547ccfe989267f3eb7abb475beec92da3"
+    },
+    {
+      "path": "node_modules/ws/lib/constants.js",
+      "size": 503,
+      "sha256": "391e823142b8b370e55a2fd32b022deaf03b8415c56000009674ebc86a0b4f86"
+    },
+    {
+      "path": "node_modules/ws/lib/event-target.js",
+      "size": 7321,
+      "sha256": "c45d3c6e12d170c860c0c3f1a050aa0f864d9806632b609a1e607d675aba128c"
+    },
+    {
+      "path": "node_modules/ws/lib/extension.js",
+      "size": 6183,
+      "sha256": "852564f0f6b460287043803eae732666fb5610f676874354fc89f06aa4e986ed"
+    },
+    {
+      "path": "node_modules/ws/lib/limiter.js",
+      "size": 1034,
+      "sha256": "e0469d4b83f6ba764b15f80e1766b75c136fbff68f048f4c050f0b1c7f065f69"
+    },
+    {
+      "path": "node_modules/ws/lib/permessage-deflate.js",
+      "size": 14532,
+      "sha256": "02c31796f0132a335d4efe7b7adcebadbb69543a1ce65ae04aaccc3530e27ab9"
+    },
+    {
+      "path": "node_modules/ws/lib/receiver.js",
+      "size": 17439,
+      "sha256": "a6ada33c9a2d54eaf595824b821ea89ca2c6395f89aa06755c52142148274884"
+    },
+    {
+      "path": "node_modules/ws/lib/sender.js",
+      "size": 16886,
+      "sha256": "d0791d30c3defd44dcabbddb879a901c757993fea2c00a7ffea01d53b23b4b77"
+    },
+    {
+      "path": "node_modules/ws/lib/stream.js",
+      "size": 4204,
+      "sha256": "a56fcb6e2b152097ee820b6f5410b1f71e59819b45d08d9f8bda588fe39070ec"
+    },
+    {
+      "path": "node_modules/ws/lib/subprotocol.js",
+      "size": 1498,
+      "sha256": "be3f6323d6f549568577dcba9004c1479d95c65a7abb0fe0c582875b9fac0b7c"
+    },
+    {
+      "path": "node_modules/ws/lib/validation.js",
+      "size": 3903,
+      "sha256": "41ce8e83d0d434132e1704895fedb91f6703a701b42d91c80954ab29b2845593"
+    },
+    {
+      "path": "node_modules/ws/lib/websocket-server.js",
+      "size": 17022,
+      "sha256": "6d8dd89a841748c80445fd5fcdb5ba8005369b53cc3525135e11304c8b9c55e5"
+    },
+    {
+      "path": "node_modules/ws/lib/websocket.js",
+      "size": 37367,
+      "sha256": "de5add831db49e159d3ee0adb1c5e042eba3af13166374c5584f4fc520d1e734"
+    },
+    {
+      "path": "node_modules/ws/LICENSE",
+      "size": 1183,
+      "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+    },
+    {
+      "path": "node_modules/ws/package.json",
+      "size": 1829,
+      "sha256": "5d9fcf3bb6aaa7c789b4a020b79e208e76fbc32b1989caf2c275db8cb04329de"
+    },
+    {
+      "path": "node_modules/ws/wrapper.mjs",
+      "size": 554,
+      "sha256": "fe154662301fd558f935f9c217fccbe7a7dac02ff39e648a000589403ff27c7f"
+    },
+    {
+      "path": "package.json",
+      "size": 229,
+      "sha256": "2a780eb4712bb3f5d020297a1bbfd5f52476d8f6c23edc339a865b57770c75c9"
+    },
+    {
+      "path": "public/admin/admin.js",
+      "size": 11506,
+      "sha256": "06423c7d9fc3cad7f5d80f9471e53ad5c8c938c42a8990abbe7ea71bc07584af"
+    },
+    {
+      "path": "public/admin/index.html",
+      "size": 5376,
+      "sha256": "756c0ee0174042f73859ec47e85331e12c51e5e4cf40d9fbdb4f3032b1aab4fd"
+    },
+    {
+      "path": "public/admin/styles.css",
+      "size": 6105,
+      "sha256": "5c10b30224e4dcf302e55a496be90e8b75a1cb91a482029f959373a29544a99b"
+    },
+    {
+      "path": "public/playable/assets/audio/music/battle-hope.ogg",
+      "size": 2192846,
+      "sha256": "1615903236286af59d14b4d71da3fc2518a3091ecdd8f162a50215b9b3d0f320"
+    },
+    {
+      "path": "public/playable/assets/audio/music/exploration-cathedral.ogg",
+      "size": 2947211,
+      "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/coins.ogg",
+      "size": 25394,
+      "sha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/equip.ogg",
+      "size": 16508,
+      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/impact.ogg",
+      "size": 9370,
+      "sha256": "d00c2b3c9fff07e376145c8c8c45c90e5084ec192f6ce0387db233f7b86f1486"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/melee-2.ogg",
+      "size": 15099,
+      "sha256": "6c2064d0ef988d1ec3d56868e823ea8823a5cac00f2742560052633529407def"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/melee.ogg",
+      "size": 15532,
+      "sha256": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/ui-click.ogg",
+      "size": 4876,
+      "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/ui-confirm.ogg",
+      "size": 8968,
+      "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+    },
+    {
+      "path": "public/playable/assets/audio/sfx/ui-error.ogg",
+      "size": 7373,
+      "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/bloodmoon_wastes.webp",
+      "size": 94930,
+      "sha256": "94c4aedae170f6884ededdc21d37070eea694912083815518d73b77ac6eb2f4d"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/deeproot_mine.webp",
+      "size": 109528,
+      "sha256": "6bb73a1b2e702397e4c413c499d7154b44e5fe0d5f3fe0ed6b2cfe5b2b124a90"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/dragonbone_coast.webp",
+      "size": 279446,
+      "sha256": "d8a15fec021c64b92c013c89e7fac86d3af4a31ed11572ba5a3720c1fb2159e7"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/evernight_court.webp",
+      "size": 238120,
+      "sha256": "22fbbeddf44c765a468894b76e14439571c90ccc1ccb9b16a8e4ebe3c3d40fde"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/frostspine_keep.webp",
+      "size": 191774,
+      "sha256": "e015f42a0ec54fedd31957eb8e16cb396ca266a3a4052592b3bc3c8b08873794"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/meadow.webp",
+      "size": 274904,
+      "sha256": "6ff538952382ca8487704e1b4610636c4e875f472f38b13315043d384b3f70de"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/mist_harbor.webp",
+      "size": 163520,
+      "sha256": "910eeb83227890301b7ac0f25d1643ae5410d23a6c16807b6a63e0768d861709"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/ruins.webp",
+      "size": 145212,
+      "sha256": "fa4abecd034e1546fed908cad884f3147fb86f71ad287946d82ed9157c9de939"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/starfall_heights.webp",
+      "size": 153534,
+      "sha256": "cf68adec75010a6ef126ae9ce569609f4314f6869f802d98eaf73b18e51a8b8c"
+    },
+    {
+      "path": "public/playable/assets/backgrounds/thornmire.webp",
+      "size": 146702,
+      "sha256": "dc379206aa592320c71a666172d925451357afc89a08ae90fa836ec2f8a96d67"
+    },
+    {
+      "path": "public/playable/assets/generated/items/crystal.glb",
+      "size": 22176,
+      "sha256": "81ecb56ba3d3c8eb3d11d4fe1615a4828a5bc9b6ec5146a77a2083eb6099ec87"
+    },
+    {
+      "path": "public/playable/assets/generated/items/gold.glb",
+      "size": 53856,
+      "sha256": "51624a428f852cd50cee95e734678c0d91d8732170bf35c0d35fb16ce251e518"
+    },
+    {
+      "path": "public/playable/assets/generated/items/potion.glb",
+      "size": 34608,
+      "sha256": "1a96684b1f7e3892c8dbd664655227d7c24f4c2f259cd907bdaca7e3ece45f28"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/animations/Rig_Medium_CombatMelee.glb",
+      "size": 999416,
+      "sha256": "c55e6ec1c79e83ae21d46fe1cd921c1b64be8b9a524a24517e51c6ba99231459"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/animations/Rig_Medium_CombatRanged.glb",
+      "size": 1014852,
+      "sha256": "7fef1fc0e7b0feafd34b8e12d23f514c8c1f9d068047a691b854b56f1774dff5"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/animations/Rig_Medium_General.glb",
+      "size": 828240,
+      "sha256": "5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/animations/Rig_Medium_MovementBasic.glb",
+      "size": 689624,
+      "sha256": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/characters/Knight.glb",
+      "size": 341688,
+      "sha256": "e484370733824a0740683e7f6040aae0d20e5efd4107dde1175d6a2ad7e2f199"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/characters/Mage.glb",
+      "size": 352472,
+      "sha256": "1f7d891bde50b879c70965f155b7b765b166dc3f8518e5abb86c0002f191a26e"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/characters/Ranger.glb",
+      "size": 484712,
+      "sha256": "3a0b0166b9d61d58dcaaa739c3cc0538be46e00d2928dd5cb513d9a41770d2e9"
+    },
+    {
+      "path": "public/playable/assets/third-party/kaykit/LICENSE-CC0.txt",
+      "size": 1548,
+      "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/LICENSE-CC0.txt",
+      "size": 406,
+      "sha256": "5cf7aca2ef9c00468c865cd27c2d05f7b3ca8df42ed8b00503cb01639f6cc0f2"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/monsters/blob/Atlas_Monsters.png",
+      "size": 9007,
+      "sha256": "b970ed1359ce749fd81a8395d58ff5f3044d843213e17fb94b97892d417c0af9"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/monsters/blob/Dog.gltf",
+      "size": 142124,
+      "sha256": "21ed475bbf4d5fb7016085290f79663ad7107aedd2a5856318f2716c7ecc6402"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/monsters/blob/GreenBlob.gltf",
+      "size": 148007,
+      "sha256": "e2d2049ebe8d243bd0f60a3f48a7e174444f641ebc40cbea2f6c23cb97a82519"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/monsters/flying/Atlas_Monsters.png",
+      "size": 9007,
+      "sha256": "b970ed1359ce749fd81a8395d58ff5f3044d843213e17fb94b97892d417c0af9"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/monsters/flying/Ghost.gltf",
+      "size": 643180,
+      "sha256": "40bea9d887874cc86b391b83e72cc5ac2cac340892e23f3d8068a568b6e61457"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/monsters/flying/Goleling.gltf",
+      "size": 384972,
+      "sha256": "fad1c4d98e88b21a139fadd74e96c370f1c8ece8d1ae8c4b3bec80d1d7163c29"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/DeadTree_1.bin",
+      "size": 121712,
+      "sha256": "765717fbcd70023ff9aa9d65b7ddd5763738eb61ca0e15704e97de2024fc0d7c"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/DeadTree_1.gltf",
+      "size": 1867,
+      "sha256": "01d06145927c750f5d0aea0745e14e03a5c6aea63bdc9030dc4e641d9786597e"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/MapleTree_1.bin",
+      "size": 136464,
+      "sha256": "03cfea606b55f8f38220f2922e28efb92d724abac801f76191ba062c398bf09c"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/MapleTree_1.gltf",
+      "size": 3227,
+      "sha256": "2707b9b37556593e051aa709f94c692277585bcc9905772c30a038102fd43ee7"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/MapleTree_Bark.jpg",
+      "size": 817140,
+      "sha256": "be9d53e27f5af458a8122bfb6a88c93020fd5707f697d2288ea0af04b3019a97"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/MapleTree_Leaves.png",
+      "size": 212333,
+      "sha256": "915f0836e9889e28032662c7aa0d0eb9601ba999eda042c9a4e38690786d6c7b"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/nature/NormalTree_Bark.jpg",
+      "size": 630690,
+      "sha256": "c1176fee60864e7d47c342309bbaeaf04e4d7dea3821209bc2d35f0a0dd9fd3b"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/props/AnimatedChest.fbx",
+      "size": 59132,
+      "sha256": "dc9637c4272c8ed7e73e7b7ee8fc9426847f354371889fa6252ca265ae712a72"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/props/Barrel.fbx",
+      "size": 28044,
+      "sha256": "840e77c11871a3fef5b584f30c18681a184de031bdcaa5c583681b1c83793bfe"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/props/ChestTexture.png",
+      "size": 172,
+      "sha256": "f9c104fcb0eee8ec6bd429d15ac90f1902ed575170c2e3cb24f1eb3044dc19af"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/props/Gem1.png",
+      "size": 9379,
+      "sha256": "f404c7f833f9620ed4b04c0eef3569d3a5c2e6a41fd851ccc0838a76944e97bf"
+    },
+    {
+      "path": "public/playable/assets/third-party/quaternius/props/Gems.fbx",
+      "size": 35436,
+      "sha256": "f775ba0f5af46baceba492f08e66a3f9795fe67b96d4846f1f153143db7d7dc3"
+    },
+    {
+      "path": "public/playable/assets/ui/ability-action-sprite.png",
+      "size": 1447052,
+      "sha256": "775566516d2d67a87212cd8cd3d3de15acb241550188643d4a2ca575dcb44c90"
+    },
+    {
+      "path": "public/playable/favicon.svg",
+      "size": 220,
+      "sha256": "62399e6aafa871950a2507b31fff21fe3b08ace88c283f2093d7288195ab606b"
+    },
+    {
+      "path": "public/playable/game.js",
+      "size": 1811724,
+      "sha256": "63541d06a9a7b2aaf31d2827c895bd96dbc16c13f57d47bbae842c81cbff00f8"
+    },
+    {
+      "path": "public/playable/index.html",
+      "size": 28762,
+      "sha256": "11c4113f3b94ba948340ab2e57f85cdaed49959dfac60ee2115d3a33a6205a8f"
+    },
+    {
+      "path": "public/playable/styles.css",
+      "size": 61883,
+      "sha256": "adb43ac68dda00ceaed0beb53634e5e31afcca8b5d301a8e6057e83273ef3c31"
+    },
+    {
+      "path": "README.md",
+      "size": 7245,
+      "sha256": "10162a1dacc3c613c8ef2da2f9e34a8d6f407c6be0855a19ecc60e7ccf1a8c44"
+    },
+    {
+      "path": "scripts/playable-launcher-policy.mjs",
+      "size": 473,
+      "sha256": "6e3c9b1784ab8b99d1ce64b9dc0aa8e06b9aaaec3c39ea2ea69853800ce7ae4f"
+    },
+    {
+      "path": "scripts/playable-launcher.mjs",
+      "size": 4638,
+      "sha256": "4fba628f3acda940602eed2f0de228227545fc231b3f62e97c0bed2d1d152408"
+    },
+    {
+      "path": "START_EVERFALL.cmd",
+      "size": 885,
+      "sha256": "d6b6a28af41f9d49eb956ec5155015a376acc18aedc9d513ba5e4ad7868483ff"
+    },
+    {
+      "path": "START_WITH_ADMIN.cmd",
+      "size": 2070,
+      "sha256": "b31b90e9dd10092f1ab161b239a1d755cb3935e9c4cd31330fe31b5208130dec"
+    },
+    {
+      "path": "start-everfall.sh",
+      "size": 164,
+      "sha256": "c1714a10a9405e975e15e2112df0f33bf35207a61506d848c459f90b5ad464b1"
+    }
+  ]
+}

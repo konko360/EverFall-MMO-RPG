@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Everfall 本地管理台</title>
+    <link rel="stylesheet" href="/admin/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section id="admin-login" class="card login-card">
+        <p class="eyebrow">EVERFALL · LOCAL OPERATOR</p>
+        <h1>本地管理台</h1>
+        <p>仅限本机回环地址。令牌只保存在本次浏览会话中。</p>
+        <form id="admin-login-form">
+          <label for="admin-token">管理令牌</label>
+          <input id="admin-token" type="password" autocomplete="off" required />
+          <button type="submit">进入管理台</button>
+        </form>
+        <p id="login-error" class="error" role="alert"></p>
+      </section>
+
+      <section id="admin-console" hidden>
+        <header class="topbar">
+          <div><p class="eyebrow">EVERFALL · LOCAL OPERATOR</p><h1>世界运营台</h1></div>
+          <div class="topbar-actions"><span id="connection-status">正在加载…</span><button id="admin-logout" class="quiet">退出</button></div>
+        </header>
+        <p id="admin-notice" class="notice" role="status"></p>
+
+        <section class="summary-grid" aria-label="世界摘要">
+          <article class="metric"><span>在线玩家</span><strong id="summary-players">—</strong></article>
+          <article class="metric"><span>连接数</span><strong id="summary-connections">—</strong></article>
+          <article class="metric"><span>总账号数</span><strong id="summary-accounts">—</strong></article>
+          <article class="metric"><span>当前回合</span><strong id="summary-round">—</strong></article>
+          <article class="metric"><span>持久化</span><strong id="summary-persistence">—</strong></article>
+        </section>
+
+        <div class="console-grid">
+          <section class="card card--players"><div class="section-heading"><div><p class="section-kicker">实时状态</p><h2>在线玩家</h2></div><button data-refresh="players" class="quiet">刷新</button></div><div id="online-players" class="rows empty">暂无在线玩家。</div></section>
+          <section class="card card--world"><div><p class="section-kicker">广播与世界</p><h2>世界操作</h2></div><form id="announcement-form" class="stack"><label for="announcement-message">全服公告</label><textarea id="announcement-message" maxlength="240" required placeholder="向所有在线玩家发送系统公告"></textarea><button type="submit">发送公告…</button></form><div class="card-divider"></div><button class="danger-outline" data-mutation="round-reset">重置当前回合…</button></section>
+          <section class="card card--members"><div class="section-heading section-heading--members"><div><p class="section-kicker">成员管理</p><h2>成员查询</h2></div></div><form id="member-search-form" class="member-search"><label class="sr-only" for="member-query">昵称或成员 ID</label><input id="member-query" type="search" placeholder="输入昵称、账号或 EF- 成员 ID" /><button type="submit">查询成员</button></form><div class="member-table-head" aria-hidden="true"><span>昵称</span><span>账号</span><span>成员 ID</span><span>禁言</span><span>封禁</span></div><div id="members" class="rows empty">输入条件后查询成员。</div></section>
+          <section class="card card--audit"><div class="section-heading"><div><p class="section-kicker">变更记录</p><h2>操作审计</h2></div><button data-refresh="audit" class="quiet">刷新</button></div><div id="audit-log" class="rows empty">暂无操作记录。</div></section>
+          <section class="card destructive card--reset"><p class="eyebrow">不可逆操作</p><h2>清空可玩数据</h2><p>将断开所有玩家，并仅移除账户、存档、世界、回合与管理数据。</p><button class="danger" data-mutation="database-reset">清空数据库…</button></section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="mutation-dialog" aria-labelledby="mutation-title">
+      <form id="mutation-form" method="dialog" class="stack">
+        <p class="eyebrow">请确认操作</p><h2 id="mutation-title">确认操作</h2><p id="mutation-description"></p>
+        <label for="mutation-reason">操作原因</label><textarea id="mutation-reason" maxlength="160" required placeholder="此原因会记录在本地操作流程中"></textarea>
+        <label id="mute-duration-label" for="mute-duration" hidden>禁言时长</label><select id="mute-duration" hidden><option value="3600000">1 小时</option><option value="86400000">1 天</option><option value="604800000">7 天</option><option value="2592000000">30 天</option></select>
+        <label id="database-reset-label" for="database-reset-confirmation" hidden>输入 RESET 以确认清空</label><input id="database-reset-confirmation" autocomplete="off" hidden />
+        <div class="dialog-actions"><button type="button" id="mutation-cancel" class="quiet">取消</button><button id="mutation-submit" type="submit" class="danger">确认执行</button></div>
+      </form>
+    </dialog>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>

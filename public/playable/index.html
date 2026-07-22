@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07141d" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>Everfall — Playable Edition</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="zone-background" aria-hidden="true"></div>
+    <canvas id="game-canvas" aria-label="Everfall game world"></canvas>
+    <aside id="camera-debug" class="camera-debug hidden" aria-live="polite"></aside>
+
+    <section id="login-screen" class="screen active">
+      <div class="login-card glass-panel">
+        <label class="locale-picker"
+          ><span data-i18n="language.label">Language</span
+          ><select data-locale>
+            <option value="en-US">English</option>
+            <option value="zh-CN">中文</option>
+            <option value="ja-JP">日本語</option>
+          </select></label
+        >
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow" data-i18n="login.eyebrow">
+          A SHARED-WORLD ACTION RPG
+        </p>
+        <h1>EVERFALL</h1>
+        <p class="subtitle" data-i18n="login.subtitle">
+          The old gate has awakened. Choose your calling, cross the Emerald
+          Meadow, and descend into the Ashen Ruins.
+        </p>
+
+        <label id="player-name-label" class="field-label" for="player-name" data-i18n="login.name"
+          >Adventurer name</label
+        >
+        <input
+          id="player-name"
+          maxlength="20"
+          autocomplete="nickname"
+          placeholder="输入你的冒险者名称"
+        />
+        <div class="account-mode" role="tablist" aria-label="Account mode">
+          <button id="account-mode-login" type="button" class="selected" data-i18n="account.login">Member sign in</button>
+          <button id="account-mode-register" type="button" data-i18n="account.register">Create member</button>
+        </div>
+        <label id="account-id-label" class="field-label" for="account-id" data-i18n="account.accountId">Account ID</label>
+        <input id="account-id" class="auth-input" minlength="3" maxlength="24" autocomplete="username" data-i18n-placeholder="account.accountIdPlaceholder" placeholder="e.g. everfall-hero" />
+        <label class="field-label" for="account-password" data-i18n="account.password">Password</label>
+        <input id="account-password" class="auth-input" type="password" minlength="12" maxlength="128" autocomplete="current-password" />
+        <small class="account-rule" data-i18n="account.passwordRule">至少 12 个字符</small>
+        <small class="account-note" data-i18n="account.note">Membership keeps your hero and enables friends.</small>
+
+        <p id="calling-label" class="field-label" data-i18n="login.calling">Choose a calling</p>
+        <div id="class-picker" class="class-picker">
+          <button class="class-card selected" data-class="knight">
+            <span class="class-icon knight-icon">◆</span>
+            <strong data-i18n="class.knight">Vanguard</strong>
+            <small data-i18n="class.knight.desc"
+              >High vitality · melee · whirlwind</small
+            >
+          </button>
+          <button class="class-card" data-class="ranger">
+            <span class="class-icon ranger-icon">➶</span>
+            <strong data-i18n="class.ranger">Wayfinder</strong>
+            <small data-i18n="class.ranger.desc"
+              >Fast movement · arrows · triple shot</small
+            >
+          </button>
+          <button class="class-card" data-class="mage">
+            <span class="class-icon mage-icon">✦</span>
+            <strong data-i18n="class.mage">Arcanist</strong>
+            <small data-i18n="class.mage.desc"
+              >Spell power · orbs · healing nova</small
+            >
+          </button>
+        </div>
+
+        <button id="register-and-enter" type="button" class="primary-button">
+          <span data-i18n="account.registerEnter">REGISTER &amp; ENTER THE WORLD</span>
+        </button>
+        <button id="login-and-enter" type="button" class="primary-button hidden">
+          <span data-i18n="account.loginEnter">SIGN IN &amp; ENTER THE WORLD</span>
+        </button>
+        <section id="account-claim" class="account-claim hidden">
+          <strong data-i18n="account.claimTitle">Choose your account ID</strong>
+          <small data-i18n="account.claimCopy">Your existing hero is ready. Claim a memorable account ID to continue.</small>
+          <input id="account-claim-id" class="auth-input" minlength="3" maxlength="24" autocomplete="username" data-i18n-placeholder="account.accountIdPlaceholder" placeholder="e.g. everfall-hero" />
+          <button id="account-claim-submit" type="button" class="primary-button" data-i18n="account.claimAction">CLAIM ACCOUNT ID</button>
+        </section>
+        <div id="connection-status" class="connection-status">
+          Ready for local connection
+        </div>
+        <p class="login-tip">
+          Open a second browser tab with a different hero name to test local
+          multiplayer.
+        </p>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden">
+      <div class="top-left-stack">
+        <section class="player-panel glass-panel">
+          <div id="portrait" class="portrait">◆</div>
+          <div class="player-details">
+            <div class="name-row">
+              <strong id="hud-name">Wanderer</strong
+              ><span id="hud-level">Lv. 1</span>
+            </div>
+            <div class="bar hp-bar">
+              <span id="hp-fill"></span><em id="hp-text">100 / 100</em>
+            </div>
+            <div class="bar mana-bar">
+              <span id="mana-fill"></span><em id="mana-text">60 / 60</em>
+            </div>
+            <div class="bar xp-bar">
+              <span id="xp-fill"></span><em id="xp-text">0 / 100 XP</em>
+            </div>
+            <div id="poison-status" class="poison-status hidden" aria-live="polite">
+              <span>☠</span><b id="poison-status-text"></b>
+            </div>
+            <div id="ration-status" class="ration-status hidden" aria-live="polite">
+              <span>➤</span><b id="ration-status-text"></b>
+            </div>
+          </div>
+        </section>
+        <section id="member-profile" class="member-profile glass-panel">
+          <small data-i18n="profile.myAccount">MY ACCOUNT</small>
+          <div><span data-i18n="account.accountId">Account ID</span><b id="my-account-id">—</b></div>
+          <div><span data-i18n="account.memberSerial">Member serial</span><b id="my-member-serial">—</b></div>
+          <div class="calling-switcher">
+            <small data-i18n="calling.title">CALLING</small>
+            <div>
+              <button id="change-class-knight" type="button" data-class-change="knight" data-i18n="class.knight">Vanguard</button>
+              <button id="change-class-ranger" type="button" data-class-change="ranger" data-i18n="class.ranger">Wayfinder</button>
+              <button id="change-class-mage" type="button" data-class-change="mage" data-i18n="class.mage">Arcanist</button>
+            </div>
+            <em id="calling-status"></em>
+          </div>
+        </section>
+
+        <section class="quest-panel glass-panel">
+          <div class="panel-title">
+            <span data-i18n="hud.journey">ACTIVE JOURNEY</span><kbd>J</kbd>
+          </div>
+          <div id="journey-list" class="journey-list"></div>
+        </section>
+      </div>
+
+      <section class="top-center glass-panel zone-banner">
+        <span id="zone-name">Emerald Meadow</span>
+        <small id="online-count">1 adventurer online</small>
+        <div id="ward-progress" class="ward-progress">
+          REGIONAL WARD <b>0 / 6</b>
+        </div>
+      </section>
+
+      <div id="level-up-title" class="level-up-title hidden">
+        <small>POWER ASCENDANT</small><strong>LEVEL UP</strong>
+      </div>
+      <section id="world-victory" class="world-victory hidden">
+        <div class="victory-sigil">✦</div>
+        <small>THE TEN WARDS BLAZE ONCE MORE</small>
+        <strong>EVERFALL RESTORED</strong>
+        <p>Together, the realm has been made whole.</p>
+        <button id="dismiss-victory" data-i18n="victory.continue">
+          CONTINUE THE JOURNEY
+        </button>
+      </section>
+      <section id="round-panel" class="round-panel glass-panel" aria-label="Community status">
+        <div class="community-panel__header">
+          <div><small data-i18n="round.title">THIS ROUND</small><strong id="round-title">Round 1</strong></div>
+          <div class="community-actions">
+            <button id="open-rank-history" class="community-action" type="button"><span data-i18n="round.history">History</span></button>
+            <button id="open-private-chat" class="community-action" type="button"><span data-i18n="privateChat.title">Private chat</span><kbd>C</kbd></button>
+            <button id="open-social" class="community-action" type="button"><span data-i18n="social.title">Friends</span><kbd>F</kbd></button>
+          </div>
+        </div>
+        <div class="community-panel__label"><span data-i18n="round.leaderboard">LIVE RANKINGS</span><small data-i18n="round.scoreHint">Ward score</small></div>
+        <div id="round-ward-status" class="round-ward-status"></div>
+        <ol id="round-leaderboard" class="round-leaderboard"></ol>
+      </section>
+      <section id="round-settlement" class="round-settlement hidden" aria-live="assertive">
+        <div class="round-settlement__card glass-panel">
+          <small data-i18n="round.settling">THE WARDS ARE REBORN</small>
+          <strong id="round-winner">✦ Wanderer</strong>
+          <p data-i18n="round.restart">A new shared journey begins shortly.</p>
+          <b id="round-countdown">15</b>
+          <ol id="round-settlement-leaderboard" class="round-leaderboard"></ol>
+        </div>
+      </section>
+
+      <section class="minimap-panel glass-panel">
+        <canvas id="minimap" width="220" height="132"></canvas>
+        <div class="minimap-label">
+          <span id="minimap-zone">EMERALD MEADOW</span><small>N</small>
+        </div>
+      </section>
+
+      <section class="resources glass-panel">
+        <span title="Gold"
+          ><i class="gold-dot"></i><b id="gold-count">0</b></span
+        >
+        <span title="Potions"
+          ><i class="potion-dot"></i><b id="potion-count">0</b></span
+        >
+        <span title="Relic crystals"
+          ><i class="crystal-dot"></i><b id="crystal-count">0</b></span
+        >
+      </section>
+
+      <section id="chat-panel" class="chat-panel glass-panel" aria-label="World chat">
+        <div class="chat-panel__header"><span data-i18n="chat.title">WORLD CHAT</span><kbd>Enter</kbd></div>
+        <div id="chat-log" class="chat-log" aria-live="polite"><p id="chat-empty" class="chat-empty" data-i18n="chat.empty">The world is quiet. Be the first to speak.</p></div>
+        <form id="chat-form" class="chat-form hidden">
+          <input
+            id="chat-input"
+            maxlength="160"
+            placeholder="Say something..."
+            autocomplete="off"
+          />
+        </form>
+      </section>
+      <section id="social-panel" class="social-panel modal-panel glass-panel hidden">
+        <div class="modal-header"><div><small data-i18n="social.eyebrow">MEMBER NETWORK</small><h2 data-i18n="social.title">Friends</h2></div><button data-close="social">×</button></div>
+        <form id="friend-search-form" class="social-search"><input id="friend-search-input" maxlength="20" data-i18n-placeholder="social.search" placeholder="Find by nickname" /><button data-i18n="social.searchButton">Find</button></form>
+        <div id="friend-search-results" class="social-list"></div>
+        <h3 id="friend-requests-heading" data-i18n="social.requests">Requests</h3><div id="friend-requests" class="social-list"></div>
+        <h3 data-i18n="social.friends">Friends</h3><div id="friend-list" class="social-list"></div>
+        <h3 data-i18n="social.blocked">Blocked</h3><div id="blocked-list" class="social-list"></div>
+      </section>
+      <section id="private-chat-panel" class="private-chat-panel modal-panel glass-panel hidden" aria-labelledby="private-chat-title">
+        <div class="modal-header">
+          <div><small data-i18n="privateChat.eyebrow">DIRECT MESSAGES</small><h2 id="private-chat-title" data-i18n="privateChat.title">Private chat</h2></div>
+          <button type="button" data-close="private-chat" aria-label="Close">×</button>
+        </div>
+        <div class="private-chat-layout">
+          <aside class="private-chat-contacts">
+            <h3 data-i18n="privateChat.contacts">FRIENDS</h3>
+            <div id="private-chat-friends" class="private-chat-friends"></div>
+          </aside>
+          <div class="private-chat-conversation">
+            <div id="private-chat-target" class="private-chat-target" data-i18n="privateChat.choose">Choose a friend to start chatting.</div>
+            <div id="private-chat-log" class="private-chat-log" aria-live="polite"></div>
+            <form id="private-chat-form" class="private-chat-form hidden">
+              <input id="private-chat-input" maxlength="160" data-i18n-placeholder="social.privatePlaceholder" placeholder="Private message" autocomplete="off" />
+              <button type="submit" data-i18n="social.send">Send</button>
+            </form>
+          </div>
+        </div>
+        <p class="modal-note"><kbd>C</kbd> <span data-i18n="privateChat.hint">Open or close private chat</span></p>
+      </section>
+      <section id="rank-history-panel" class="rank-history-panel modal-panel glass-panel hidden" aria-labelledby="rank-history-title">
+        <div class="modal-header"><div><small data-i18n="round.historyEyebrow">COMPLETED JOURNEYS</small><h2 id="rank-history-title" data-i18n="round.historyTitle">RANK HISTORY</h2></div><button data-close="rank-history" aria-label="Close">×</button></div>
+        <div id="rank-history-list" class="rank-history-list"></div>
+      </section>
+
+      <section class="action-bar glass-panel">
+        <div class="action-slot" data-action="attack">
+          <span id="attack-icon" class="ability-icon">⚔</span
+          ><small data-i18n="hud.attack">Attack</small>
+          <div id="attack-cooldown" class="cooldown"></div>
+        </div>
+        <div class="action-slot" data-action="skill">
+          <kbd>Q</kbd><span id="skill-icon" class="ability-icon">◉</span
+          ><small id="skill-name">Whirlwind</small>
+          <div id="skill-cooldown" class="cooldown"></div>
+        </div>
+        <div class="action-slot" data-action="potion">
+          <kbd>1</kbd><span class="ability-icon ability-icon--potion">♥</span><small data-i18n="hud.potion">Potion</small
+          ><b id="slot-potions">2</b>
+        </div>
+        <div class="action-slot" data-action="antidote">
+          <kbd>2</kbd><span class="quick-item-icon quick-item-icon--antidote">☠</span><small data-i18n="hud.antidote">Antidote</small
+          ><b id="slot-antidotes">0</b>
+        </div>
+        <div class="action-slot" data-action="travel-ration">
+          <kbd>3</kbd><span class="quick-item-icon quick-item-icon--ration">➤</span><small data-i18n="hud.ration">Ration</small
+          ><b id="slot-rations">0</b>
+        </div>
+        <div class="action-slot" data-action="interact">
+          <kbd>E</kbd><span class="ability-icon ability-icon--interact">✧</span
+          ><small data-i18n="hud.interact">Interact</small>
+        </div>
+      </section>
+
+      <button id="open-shortcut-guide" class="control-hint glass-panel" type="button">
+        <kbd>H</kbd><span data-i18n="controls.shortcuts">Shortcuts</span>
+      </button>
+      <div id="interaction-hint" class="interaction-hint hidden">
+        Press <kbd>E</kbd> to interact
+      </div>
+      <div id="hover-label" class="hover-label hidden" aria-live="polite"></div>
+      <section
+        id="merchant-panel"
+        class="modal-panel rpg-panel glass-panel hidden"
+      >
+        <div class="modal-header">
+          <div>
+            <small>MEADOW PROVISIONER</small>
+            <h2>Mira's Emporium</h2>
+          </div>
+          <button data-close="merchant">×</button>
+        </div>
+        <div class="shop-summary">Available gold <b id="shop-gold">0</b></div>
+        <div id="shop-grid" class="item-grid"></div>
+        <h3>Sell from satchel</h3>
+        <div id="sell-grid" class="item-grid compact"></div>
+      </section>
+      <div id="network-indicator" class="network-indicator glass-panel">
+        <i></i><span>WORLD LINK</span><b id="ping-value">—</b>
+      </div>
+      <div id="toast-container" class="toast-container"></div>
+      <div id="damage-layer" class="damage-layer"></div>
+
+      <section
+        id="inventory-panel"
+        class="modal-panel rpg-panel glass-panel hidden"
+      >
+        <div class="modal-header">
+          <h2 data-i18n="inventory.title">INVENTORY &amp; EQUIPMENT</h2>
+          <button data-close="inventory">×</button>
+        </div>
+        <div class="equipment-layout">
+          <div>
+            <h3 data-i18n="inventory.equipped">EQUIPPED</h3>
+            <div id="equipment-slots" class="equipment-slots"></div>
+            <h3 data-i18n="inventory.derivedStats">DERIVED STATS</h3>
+            <div id="derived-stats" class="derived-stats"></div>
+          </div>
+          <div class="inventory-collections">
+            <section>
+              <h3 id="equipment-collection-title">Equipment collection</h3>
+              <div
+                id="equipment-inventory-grid"
+                class="item-grid inventory-24"
+              ></div>
+            </section>
+            <section>
+              <h3 id="satchel-title">Consumables & materials</h3>
+              <div id="satchel-grid" class="item-grid inventory-24"></div>
+            </section>
+          </div>
+        </div>
+        <div id="item-details" class="item-details">
+          <span data-i18n="inventory.detailsPrompt">Select an item to inspect it.</span>
+        </div>
+        <p class="modal-note">
+          <span data-i18n="inventory.savedNote">Progress is saved locally by the game server every 10 seconds.</span>
+        </p>
+      </section>
+
+      <section id="character-panel" class="modal-panel character-panel glass-panel hidden" aria-labelledby="character-panel-title">
+        <div class="modal-header">
+          <div>
+            <small data-i18n="character.eyebrow">ADVENTURER PROFILE</small>
+            <h2 id="character-panel-title" data-i18n="character.title">CHARACTER ATTRIBUTES</h2>
+          </div>
+          <button type="button" data-close="character" aria-label="Close">×</button>
+        </div>
+        <div class="character-identity">
+          <div id="character-panel-portrait" class="character-panel-portrait">◆</div>
+          <div><strong id="character-panel-name">Wanderer</strong><span id="character-panel-class">Vanguard · Lv. 1</span></div>
+        </div>
+        <div id="character-stat-grid" class="character-stat-grid"></div>
+        <div class="character-equipment-bonus">
+          <small data-i18n="character.equipmentBonus">EQUIPMENT BONUS</small>
+          <p id="character-stats-bonus">No equipment bonuses</p>
+        </div>
+        <p class="modal-note"><kbd>P</kbd> <span data-i18n="character.hint">Open or close this panel</span></p>
+      </section>
+
+      <section id="appearance-panel" class="appearance-panel modal-panel glass-panel hidden" aria-labelledby="appearance-panel-title">
+        <div class="modal-header">
+          <div>
+            <small data-i18n="appearance.eyebrow">HERO CUSTOMIZATION</small>
+            <h2 id="appearance-panel-title" data-i18n="appearance.title">CHARACTER APPEARANCE</h2>
+          </div>
+          <button type="button" data-close="appearance" aria-label="Close">×</button>
+        </div>
+        <div class="appearance-layout">
+          <div class="appearance-preview">
+            <canvas id="appearance-preview-canvas" aria-label="Character preview"></canvas>
+            <strong id="appearance-preview-name">Wanderer</strong>
+            <span id="appearance-preview-class">Vanguard</span>
+          </div>
+          <div class="appearance-controls">
+            <label for="player-color" data-i18n="character.modelColor">模型颜色</label>
+            <small data-i18n="character.modelColorHint">自定义服装与护甲的配色</small>
+            <input id="player-color" type="color" value="#4f9f91" aria-label="Player model color">
+            <div class="appearance-actions">
+              <button id="restore-player-color" class="secondary" type="button" data-i18n="character.restoreDefaultColor">恢复默认颜色</button>
+              <button id="confirm-player-color" type="button" data-i18n="character.confirmColor">确认颜色</button>
+            </div>
+            <output id="appearance-color-state" data-i18n="character.defaultColor" hidden>正在预览原素材颜色</output>
+            <p data-i18n="appearance.previewHint">选择颜色时可在左侧实时预览，确认后将同步给其他玩家。</p>
+          </div>
+        </div>
+        <p class="modal-note"><kbd>O</kbd> <span data-i18n="appearance.hint">打开或关闭外观面板</span></p>
+      </section>
+
+      <section id="help-panel" class="modal-panel glass-panel hidden">
+        <div class="modal-header">
+          <h2 data-i18n="help.title">Field Guide</h2>
+          <button data-close="help">×</button>
+        </div>
+        <div class="help-grid">
+          <div><kbd>W A S D / ↑ ↓ ← →</kbd><span data-i18n="help.move">Move your hero</span></div>
+          <div><kbd>Shift</kbd><span data-i18n="help.sprint">Sprint</span></div>
+          <div>
+            <kbd>Mouse / Space</kbd><span data-i18n="help.attack">Basic attack toward cursor</span>
+          </div>
+          <div><kbd>Q</kbd><span data-i18n="help.skill">Class ability</span></div>
+          <div><kbd>E</kbd><span data-i18n="help.interact">Shrine, merchant, portal</span></div>
+          <div><kbd>1</kbd><span data-i18n="help.potion">Drink a healing potion</span></div>
+          <div><kbd>2</kbd><span data-i18n="help.antidote">Use an antidote</span></div>
+          <div><kbd>3</kbd><span data-i18n="help.ration">Use a travel ration</span></div>
+          <div><kbd>I</kbd><span data-i18n="help.inventory">Open satchel</span></div>
+          <div><kbd>P</kbd><span data-i18n="help.character">Open character attributes</span></div>
+          <div><kbd>O</kbd><span data-i18n="help.appearance">Customize character appearance</span></div>
+          <div><kbd>Enter</kbd><span data-i18n="help.chat">Open world chat</span></div>
+          <div><kbd>C</kbd><span data-i18n="help.privateChat">Open private chat</span></div>
+          <div><kbd>F</kbd><span data-i18n="help.friends">Open friends panel</span></div>
+          <div><kbd>L</kbd><span data-i18n="help.codex">Open codex</span></div>
+          <div><kbd>H / Esc</kbd><span data-i18n="help.close">Guide / close panel</span></div>
+        </div>
+        <div class="audio-settings">
+          <label class="locale-picker"
+            ><span data-i18n="language.label">Language</span
+            ><select data-locale>
+              <option value="en-US">English</option>
+              <option value="zh-CN">中文</option>
+              <option value="ja-JP">日本語</option>
+            </select></label
+          >
+          <h3 data-i18n="audio.title">Audio Mixer</h3>
+          <label
+            ><span data-i18n="audio.master">Master</span>
+            <input
+              data-audio-bus="master"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+          /></label>
+          <label
+            ><span data-i18n="audio.music">Music</span>
+            <input
+              data-audio-bus="music"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+          /></label>
+          <label
+            ><span data-i18n="audio.ambience">Ambience</span>
+            <input
+              data-audio-bus="ambience"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+          /></label>
+          <label
+            ><span data-i18n="audio.effects">Effects</span>
+            <input
+              data-audio-bus="effects"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+          /></label>
+          <label
+            ><span data-i18n="audio.interface">Interface</span>
+            <input
+              data-audio-bus="interface"
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+          /></label>
+          <button id="audio-mute" type="button" data-i18n="audio.mute">Mute audio</button>
+        </div>
+      </section>
+
+      <section
+        id="lore-panel"
+        class="modal-panel lore-panel glass-panel hidden"
+      >
+        <div class="modal-header">
+          <div>
+            <small id="lore-zone"></small>
+            <h2 id="lore-title"></h2>
+          </div>
+          <button data-close="lore">×</button>
+        </div>
+        <div class="lore-seal">✦</div>
+        <div id="lore-ward-status" class="lore-ward-status"></div>
+        <dl class="lore-facts">
+          <div>
+            <dt data-i18n="lore.era">ERA</dt>
+            <dd id="lore-era"></dd>
+          </div>
+          <div>
+            <dt data-i18n="lore.origin">ORIGIN</dt>
+            <dd id="lore-origin"></dd>
+          </div>
+          <div>
+            <dt data-i18n="lore.threat">PRESENT THREAT</dt>
+            <dd id="lore-threat"></dd>
+          </div>
+          <div>
+            <dt data-i18n="lore.ward">THE SIXFOLD WARD</dt>
+            <dd id="lore-ward"></dd>
+          </div>
+        </dl>
+        <p id="lore-story" class="lore-story"></p>
+        <strong id="lore-reward" class="lore-reward"></strong>
+      </section>
+
+      <section
+        id="codex-panel"
+        class="modal-panel lore-panel glass-panel hidden"
+      >
+        <div class="modal-header">
+          <h2 id="codex-count">REGIONAL MEMORIES 0 / 10</h2>
+          <button data-close="codex">×</button>
+        </div>
+        <div id="codex-list" class="codex-list"></div>
+      </section>
+
+      <div id="death-overlay" class="death-overlay hidden">
+        <section class="death-card">
+          <small data-i18n="death.eyebrow">THE VEIL CLAIMS YOU</small>
+          <strong data-i18n="death.title">FALLEN</strong>
+          <span
+            >Your soul remains bound to
+            <b id="death-shrine">the nearest waystone</b>.</span
+          >
+          <div id="death-actions" class="death-actions">
+            <button id="revive-player" class="revive-button">
+              <span data-i18n="death.revive">REVIVE AND CONTINUE</span
+              ><em data-i18n="death.revive.note"
+                >Lose all items and gold · Return to shrine</em
+              >
+            </button>
+            <button id="restart-character" class="restart-button">
+              <span data-i18n="death.restart">RESTART CHARACTER</span
+              ><em data-i18n="death.restart.note"
+                >Delete this hero · Confirmation required</em
+              >
+            </button>
+          </div>
+          <div id="restart-confirmation" class="restart-confirmation hidden">
+            <b>This permanently deletes this character.</b>
+            <span
+              >Level, equipment, inventory, currency, quests and position cannot
+              be recovered.</span
+            >
+            <div>
+              <button id="cancel-restart">CANCEL</button
+              ><button id="confirm-restart">DELETE AND RESTART</button>
+            </div>
+          </div>
+          <p id="death-status">Choose how your journey continues.</p>
+        </section>
+      </div>
+    </div>
+
+    <script src="game.js?v=dynamic-character-shadows" defer></script>
+  </body>
+</html>

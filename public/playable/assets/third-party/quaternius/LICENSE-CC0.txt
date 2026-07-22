@@ -1,0 +1,6 @@
+Quaternius assets in this directory are released under Creative Commons Zero v1.0 Universal (CC0 1.0).
+
+Official license deed: https://creativecommons.org/publicdomain/zero/1.0/
+Official author site: https://quaternius.com/
+
+The author has waived copyright and related rights to the extent permitted by law. The assets may be copied, modified, distributed, and used commercially without asking permission.
